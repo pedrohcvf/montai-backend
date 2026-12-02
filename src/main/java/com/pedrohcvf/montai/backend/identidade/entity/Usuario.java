@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import org.springframework.util.Assert;
 
 
 import java.time.LocalDateTime;
@@ -32,24 +33,12 @@ public class Usuario {
     public Usuario(String nome, String email, String senhaHash,
                    String cpfCifrado, String cpfHash, String termosVersao) {
 
-        if (nome == null || nome.isBlank()) {
-            throw new IllegalArgumentException("Nome é obrigatório");
-        }
-        if (email == null || email.isBlank()) {
-            throw new IllegalArgumentException("Email é obrigatório");
-        }
-        if (senhaHash == null || senhaHash.isBlank()) {
-            throw new IllegalArgumentException("Senha é obrigatória");
-        }
-        if (cpfCifrado == null || cpfCifrado.isBlank()) {
-            throw new IllegalArgumentException("CPF cifrado é obrigatório");
-        }
-        if (cpfHash == null || cpfHash.isBlank()) {
-            throw new IllegalArgumentException("Hash do CPF é obrigatório");
-        }
-        if (termosVersao == null || termosVersao.isBlank()) {
-            throw new IllegalArgumentException("Versão dos termos é obrigatória");
-        }
+        Assert.hasText(nome, "Nome é obrigatório");
+        Assert.hasText(email, "Email é obrigatório");
+        Assert.hasText(senhaHash, "Senha é obrigatória");
+        Assert.hasText(cpfCifrado, "CPF cifrado é obrigatório");
+        Assert.hasText(cpfHash, "Hash do CPF é obrigatório");
+        Assert.hasText(termosVersao, "Versão dos termos é obrigatória");
 
         this.nome = nome.strip();
         this.email = email.strip().toLowerCase();

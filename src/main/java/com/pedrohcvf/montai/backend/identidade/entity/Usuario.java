@@ -46,7 +46,6 @@ public class Usuario {
         this.cpfCifrado = cpfCifrado;
         this.cpfHash = cpfHash;
         this.termosVersao = termosVersao;
-
         LocalDateTime agora = LocalDateTime.now();
         this.termosAceitosEm = agora;
         this.criadoEm = agora;

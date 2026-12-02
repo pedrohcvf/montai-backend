@@ -17,3 +17,7 @@ jobs:
           java-version: '21'
           cache: maven
       - run: ./mvnw -B verify
+        env:
+          CHAVE_CIFRA_CPF: ydVUgQ6QeARS+oNJZnzBULCd98c6k73URDaL/Ano2hQ=
+          CHAVE_HASH_CPF: 7//m6R39lOuFMShCKWrVtNaJoKtnTnbk7iZ66VPd76E=
+

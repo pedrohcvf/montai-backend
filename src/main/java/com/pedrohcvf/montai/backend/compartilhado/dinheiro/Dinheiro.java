@@ -1,18 +1,16 @@
 package com.pedrohcvf.montai.backend.compartilhado.dinheiro;
 
+import org.springframework.util.Assert;
+
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 
 public record Dinheiro(BigDecimal valor) {
 
-    // Seta um padrão de 2 casas decimais para o dinheiro
+    // Valida (não nulo, não negativo) e padroniza com 2 casas decimais
     public Dinheiro {
-        if (valor == null){
-            throw new IllegalArgumentException("Valor inserido não pode ser nulo.");
-        }
-        if (valor.compareTo(BigDecimal.ZERO) < 0){
-            throw new IllegalArgumentException("Valor inserido não pode ser negativo");
-        }
+        Assert.notNull(valor, "Valor é obrigatório");
+        Assert.isTrue(valor.compareTo(BigDecimal.ZERO) >= 0, "Valor não pode ser negativo");
         valor = valor.setScale(2, RoundingMode.HALF_EVEN);
     }
 
